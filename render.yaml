@@ -1,0 +1,38 @@
+services:
+  - type: web
+    name: skillswap-backend
+    runtime: node
+    rootDir: backend
+    plan: free
+    buildCommand: npm install
+    startCommand: npm start
+    healthCheckPath: /
+    envVars:
+      # Set NODE_ENV=development (plus EVON_MOCK=true) if deploying without live Evon 30B credentials
+      - key: NODE_ENV
+        value: production
+      - key: TRUST_PROXY
+        value: "true"
+      - key: SUPABASE_URL
+        sync: false
+      - key: SUPABASE_PUBLISHABLE_KEY
+        sync: false
+      - key: SUPABASE_SERVICE_ROLE_KEY
+        sync: false
+      - key: AI_SERVICE_URL
+        sync: false
+      - key: ZEGOCLOUD_APP_ID
+        sync: false
+      - key: ZEGOCLOUD_SERVER_SECRET
+        sync: false
+      - key: GNANI_API_KEY
+        sync: false
+      - key: GNANI_WEBHOOK_SECRET
+        sync: false
+      - key: EVON_API_URL
+        sync: false
+      - key: EVON_API_KEY
+        sync: false
+      - key: EVON_MODEL
+        value: gnani/gnani-evon-v3.3-30B-A3B
+
