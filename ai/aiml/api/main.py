@@ -53,7 +53,10 @@ app.add_middleware(
 # Load SBERT model once
 # --------------------------------------------------
 
-model = SentenceTransformer("all-MiniLM-L6-v2")
+model = SentenceTransformer(
+    "all-MiniLM-L6-v2",
+    device=os.getenv("EMBEDDING_DEVICE", "cpu")
+)
 
 
 # --------------------------------------------------

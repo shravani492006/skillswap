@@ -1,11 +1,15 @@
 import os
-import gradio as gr
-import uvicorn
+
+# Disable Gradio's SSR Node proxy so it does not claim port 7860 before Uvicorn binds it
+os.environ["GRADIO_SSR_MODE"] = "false"
 
 try:
     import spaces
 except ImportError:
     spaces = None
+
+import gradio as gr
+import uvicorn
 
 from main import app as fastapi_app, model as sbert_model
 
@@ -35,5 +39,5 @@ with gr.Blocks(title="SkillSwap AI Matching Service") as status_ui:
 app = gr.mount_gradio_app(fastapi_app, status_ui, path="/ui")
 
 if __name__ == "__main__":
-    port = int(os.getenv("PORT", "7860"))
+    port = int(os.getenv("GRADIO_SERVER_PORT") or os.getenv("PORT") or "7860")
     uvicorn.run(app, host="0.0.0.0", port=port)
