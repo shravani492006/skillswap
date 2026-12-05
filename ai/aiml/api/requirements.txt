@@ -1,6 +1,7 @@
 fastapi
 uvicorn
 gradio
+spaces
 sentence-transformers
 supabase
 python-dotenv

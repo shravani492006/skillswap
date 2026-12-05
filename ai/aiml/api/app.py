@@ -2,7 +2,21 @@ import os
 import gradio as gr
 import uvicorn
 
-from main import app as fastapi_app
+try:
+    import spaces
+except ImportError:
+    spaces = None
+
+from main import app as fastapi_app, model as sbert_model
+
+
+def _test_embed(text: str):
+    vec = sbert_model.encode(text or "SkillSwap mentorship").tolist()
+    return f"OK — {len(vec)} dimensions"
+
+
+if spaces is not None:
+    _test_embed = spaces.GPU(_test_embed)
 
 with gr.Blocks(title="SkillSwap AI Matching Service") as status_ui:
     gr.Markdown(
@@ -13,6 +27,9 @@ with gr.Blocks(title="SkillSwap AI Matching Service") as status_ui:
         "- `POST /embed` — Generate and store 384-d profile embedding\n"
         "- `GET /recommendations/{student_id}` — Top 3 reranked mentors"
     )
+    sample_in = gr.Textbox(label="Test text", value="Python and Machine Learning mentor")
+    sample_out = gr.Textbox(label="Embedding status")
+    gr.Button("Test Model").click(_test_embed, inputs=sample_in, outputs=sample_out)
 
 # Mount Gradio UI on /ui so FastAPI endpoints remain at /, /embed, /recommendations/{student_id}
 app = gr.mount_gradio_app(fastapi_app, status_ui, path="/ui")
